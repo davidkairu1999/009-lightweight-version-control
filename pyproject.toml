@@ -20,7 +20,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--basetemp=.qa/pytest"
+addopts = "--basetemp=.pytest-tmp"
 
 [tool.coverage.run]
 branch = true
