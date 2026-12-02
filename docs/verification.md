@@ -72,10 +72,9 @@ Each run creates a new synthetic scratch tree. There are no external network
 requests in the application, tests or demonstration. Dependency installation and
 auditing are separate network-enabled development steps.
 
-## Publication handoff
+## Verified publication
 
-The application is locally verified. The batch release controller records the
-exact public commit, matching GitHub Actions run and shared portfolio/index
-synchronization in [project-report.md](project-report.md) after verifying them.
-Until then, no remote release or deployment success is claimed. Personal review,
-walkthrough and independent practice remain pending.
+The exact public application commit, matching successful GitHub Actions run and
+verified shared portfolio/index synchronization are recorded in
+[project-report.md](project-report.md). Personal documentation review, walkthrough
+and independent practice remain pending.

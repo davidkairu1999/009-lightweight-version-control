@@ -1,94 +1,78 @@
 # Project 009/100 — Lightweight Version Control
 
-Prepared for the 2026-12-01 (America/New_York) implementation batch and future
-Google Docs/résumé evidence synchronization. This file has not been uploaded to
-another document service.
+**Result: PASS. Curriculum status: Implemented. Personal learning: pending.**
 
-## Current mission status
+This report records verified application publication and the consolidated 006–010 portfolio/index integration. It does not claim personal mastery or completion. Verification timestamps are recorded in UTC; the live check occurred at 2026-12-02T05:23:42.445Z.
 
-**PARTIAL — local implementation and verification passed; publication and shared
-integration are pending the batch release controller.** Do not mark the project
-Implemented until public publication and the matching CI run are verified.
-Documentation review, personal walkthrough and independent change remain pending;
-the project is not Completed.
+## Repository and verified release
 
-Intended authorized repository:
-[davidkairu1999/009-lightweight-version-control](https://github.com/davidkairu1999/009-lightweight-version-control).
-Final published SHA and matching workflow URL must be added after verification.
-Portfolio deployment and master-index synchronization are batch-level follow-ups.
+- Public repository: [009-lightweight-version-control](https://github.com/davidkairu1999/009-lightweight-version-control). Owner: `davidkairu1999`; default branch: `main`.
+- Application release SHA: `5cb38350afc0c3e06f433e64c05b47d75b8858ef`.
+- Matching successful application CI: [run 46815326427](https://github.com/davidkairu1999/009-lightweight-version-control/actions/runs/46815326427).
+- Published file hashes matched the local release tree; the release working tree was clean and synchronized.
+
+This report is an evidence-only follow-up to that verified application release. The consolidated batch handoff records the final report commit and its own matching CI after publication; the application evidence above remains tied to its exact tested revision.
 
 ## Implemented features
 
-An installable Python 3.12 package provides `mini-vcs` and `python -m mini_vcs`
-entry points. Explicit existing scratch roots support init, status, commit, log
-and show. Full snapshots use SHA-256 content objects, deduplication, deterministic
-canonical manifests, messages, UTC timestamps, parent IDs and HEAD. Status
-detects added, modified and deleted files; log validates linear history; show
-lists commit metadata and tracked filenames.
+`mini-vcs` and `python -m mini_vcs` initialize owned metadata in an explicit synthetic scratch directory, detect added/modified/deleted files, store deduplicated SHA-256 objects, create canonical parent-linked commits, atomically update HEAD, show history and inspect historical manifests without changing working files.
 
-The application never changes working files. Only its owned `.mini-vcs` metadata
-is written. Objects and manifests use exclusive hard-link publication; HEAD is
-atomically replaced last. Invalid metadata, missing content, hash mismatches,
-path conflicts and cyclic/overlong histories fail closed. Direct/encountered
-nested Git repositories, home, filesystem root and symlink roots are refused.
-Ignored hidden/generated subtrees are not inspected. Traversal and snapshot sizes
-are bounded. No destructive restore, reset, deletion, branching, merge, remote
-synchronization or export command was implemented.
+## Architecture and safety decisions
 
-## Architecture and actual evidence
+A bounded read-only working-tree walker hashes eligible files. Owned .mini-vcs metadata stores immutable SHA-256 objects and canonical commit manifests with parent IDs, timestamps and messages. Every history read validates hashes, object contents and paths; HEAD changes atomically only after snapshot objects and commit metadata are stored.
 
-Modules separate argument handling, bounded traversal, safe storage primitives
-and repository orchestration. Clock/limit injection and controlled storage
-failures make deterministic behavior and preservation testable. There are zero
-runtime dependencies.
+- Require an explicit existing scratch root; refuse actual Git roots, home/filesystem roots and unsafe symlinks without touching .git.
+- Skip hidden entries, symbolic links, special files and documented generated directories; write only inside owned metadata.
+- Omit checkout/reset/branching/merging/remotes and document single-operator, nontransactional snapshot limits.
 
-99 tests passed with no skips. Statement coverage was 341/352 (96.875%); branch
-coverage 123/132 (93.1818%); combined coverage 464/484 (95.8678%). Ruff lint and
-format checks, dependency consistency, known-vulnerability auditing, source/wheel
-builds and clean installed-wheel verification passed. The wheel is exercised from
-outside the source checkout with isolated Python and an asserted import origin.
+## Observed verification
 
-[verification.md](verification.md) records exact commands and limitations.
-[demo.txt](demo.txt) contains the actual installed-wheel synthetic demonstration,
-including both entry points, deduplication, changed status and validated history.
-[architecture.md](architecture.md) explains design choices and boundaries.
-[learning-guide.md](learning-guide.md) provides source reading, prediction,
-debugging and interview exercises.
+| Check | Actual result |
+|---|---|
+| Python / packaging | Python 3.12; src package; console and module entry points |
+| Automated tests | 99 passed |
+| Statement coverage | 341/352 = 96.88% |
+| Branch coverage | 123/132 = 93.18% |
+| Combined coverage | 95.87% |
+| Ruff lint and formatting | Passed |
+| Dependency consistency | Passed |
+| Pinned dependency vulnerability audit | Zero known findings at execution time |
+| Source distribution and wheel builds | Passed |
+| Clean installed wheel outside source checkout | Passed, including both entry points |
+| Synthetic end-to-end demonstration | Passed; intentional negative outcomes were checked |
 
-## Independent challenge and learning gates
+Peer review identified and fixed a dot-path manifest-validation gap before release. The first CI run failed because pytest expected an absent ignored parent directory; a normal configuration fix changed the temporary directory and the matching subsequent CI passed. This resolved setup failure is not counted as a successful run.
 
-Reserve `mini-vcs --root DIRECTORY export COMMIT_ID --to NEW_DIRECTORY` for the
-learner. It must validate commit paths/hashes and reconstruct bytes only into a
-newly created destination without overwriting any existing files. Focused tests
-must preserve current behavior. This feature was not implemented.
+Actual installed-wheel synthetic scratch-tree transcript: shared-content deduplication, two commits, added/modified/deleted status, history, historical manifest and clean final status. The version-control tool preserves working-file contents.
 
-- documentationReviewed: false / pending
-- personalWalkthrough: false / pending
-- independentChange: false / pending
+The [actual terminal transcript](demo.txt) and [rendered demonstration](demo.png) use only synthetic fixtures. No personal credentials, private downloads or unknown external test suites were used. The dependency audit is a time-specific advisory check, not a guarantee of future vulnerability absence.
+
+## Shared publication evidence
+
+- Portfolio commit: `195cc2d3bdaebe972f72e868933df8a25dd3e2d9`.
+- Matching successful validation/deployment: [run 46816537109](https://github.com/davidkairu1999/davidkairu1999.github.io/actions/runs/46816537109).
+- Local portfolio checks: npm ci, lint, TypeScript, 73 unit/component tests, production build and 20 browser/accessibility tests passed.
+- [Live portfolio](https://davidkairu1999.github.io/#project100): this record rendered Implemented with its verified source link and matching demonstration-image hash. All five new records passed; no browser errors or external browser requests were observed.
+- Master index commit: `e8eb56ba9d22a6866e10edc38d0f10492d5e7558`. [Published index](https://github.com/davidkairu1999/project100-index): remote README bytes matched the local file.
+- Curriculum totals: **10 Implemented / 100; 0 Completed / 100**. Project 000 is excluded.
+- All original IDs, titles, levels and ordering were preserved, along with prior progress records and learning flags. Projects 001–005, the home/profile repositories, global Git/authentication configuration and unrelated projects were not modified by this batch.
+
+## Learning artifacts and independent practice
+
+Read [architecture.md](architecture.md), [learning-guide.md](learning-guide.md), [verification.md](verification.md) and [demo.txt](demo.txt). The learning guide includes source-reading order, explanations, prediction/debugging exercises and interview questions.
+
+Reserved independent change: **`mini-vcs --root DIRECTORY export COMMIT_ID --to NEW_DIRECTORY`: validate hashes and paths and reconstruct only into a new directory without overwrites.** This feature is deliberately not implemented.
+
+Documentation review, personal code walkthrough and independently implemented change remain **pending**. All corresponding portfolio completion flags remain false.
 
 ## Draft résumé evidence
 
-Built a Python snapshot CLI using SHA-256 content addressing, deduplicated
-immutable objects, canonical commit histories and atomic HEAD publication;
-verified 99 synthetic tests, 96.875% statement coverage and 93.1818% branch coverage
-with clean-wheel installation checks.
+Built a Git-inspired Python snapshot CLI with content-addressed storage, deduplication and canonical commit history; verified 99 synthetic tests covering corruption, change detection and failure preservation.
 
-This describes measured implementation evidence, not independently demonstrated
-personal mastery. Add publication evidence only after release verification.
+Review this draft against personal understanding before using it. It describes implemented evidence, not independent mastery or production service experience.
 
-## Limitations and safeguards
+## Limitations and blockers
 
-Single operator and a stable trusted working tree are required. Reads are not a
-transactional filesystem snapshot; checks do not defeat an adversary racing path
-changes. Parent directories are not fsynced, so atomic publication is not a full
-power-loss durability guarantee. Hard-link publication must be supported; there
-is no overwriting fallback. Failed commits can retain unreachable objects.
-History verification costs and total retained disk usage grow over time. Hidden,
-generated, linked/special files, permissions and empty directories are not tracked.
-Snapshots are plaintext, including old deleted-file contents. This is not a
-backup service, security sandbox, Git-compatible repository or production VCS.
+Single-operator educational storage, without a transactional filesystem snapshot guarantee. Hidden/generated entries, symlinks and special files are skipped. Traversal, individual file and snapshot sizes are bounded; retained object storage can grow without garbage collection. Objects retain plaintext, including deleted content. Parent-directory entries are not fsynced, so crash-complete durability is not guaranteed. No checkout, reset, garbage collection, branches, merges or remotes. An ancestor Git checkout may contain the synthetic scratch directory; actual Git roots and encountered nested Git repositories are refused.
 
-All development and demonstrations used newly created synthetic trees under
-Project 009. No Projects 001–005, ancestor Git metadata, global identity,
-authentication, profile repository or unrelated project was modified by this
-implementation subtask. Shared publication is serialized by the batch controller.
+No implementation, publication or shared-integration blocker remains. Personal learning and the reserved challenge remain pending. Project 011 was not started.
