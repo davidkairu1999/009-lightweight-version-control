@@ -1,0 +1,48 @@
+PROJECT 009 — ACTUAL INSTALLED CLI / SYNTHETIC SCRATCH DEMONSTRATION
+Only newly created synthetic files are used. No real Git repository is modified.
+Commit IDs and UTC timestamps below are captured from this run.
+
+$ mini-vcs --root <synthetic-scratch> init
+Initialized .mini-vcs format 1; working files unchanged.
+
+$ mini-vcs --root <synthetic-scratch> status
+added: copy.txt
+added: notes.txt
+
+$ mini-vcs --root <synthetic-scratch> commit -m 'Synthetic initial snapshot'
+Created commit 92bde2417ffbbd71373811a81f662371a653a0b905a011e574c426e93c254d90
+
+Verified: two filenames share one immutable content object.
+
+$ mini-vcs --root <synthetic-scratch> status
+added: new.txt
+modified: notes.txt
+deleted: copy.txt
+
+$ python -I -m mini_vcs --root <synthetic-scratch> commit -m 'Synthetic second snapshot'
+Created commit 92e0a176e43e3328225d0042903f6ec5990cf4ac93f898d6862d532cc9b1de86
+
+$ python -I -m mini_vcs --root <synthetic-scratch> log
+commit 92e0a176e43e3328225d0042903f6ec5990cf4ac93f898d6862d532cc9b1de86
+Parent: 92bde2417ffbbd71373811a81f662371a653a0b905a011e574c426e93c254d90
+UTC: 2026-12-02T04:57:26.522714Z
+Message: Synthetic second snapshot
+
+commit 92bde2417ffbbd71373811a81f662371a653a0b905a011e574c426e93c254d90
+Parent: (none)
+UTC: 2026-12-02T04:57:26.446128Z
+Message: Synthetic initial snapshot
+
+$ mini-vcs --root <synthetic-scratch> show 92bde2417ffbbd71373811a81f662371a653a0b905a011e574c426e93c254d90
+commit 92bde2417ffbbd71373811a81f662371a653a0b905a011e574c426e93c254d90
+Parent: (none)
+UTC: 2026-12-02T04:57:26.446128Z
+Message: Synthetic initial snapshot
+Files: 2
+  copy.txt (21 bytes; 65fecfb768751572ab4ef01785d03e562215c77d23244eff65c5ce0087e00113)
+  notes.txt (21 bytes; 65fecfb768751572ab4ef01785d03e562215c77d23244eff65c5ce0087e00113)
+
+$ mini-vcs --root <synthetic-scratch> status
+Working tree clean.
+
+PASS: both installed entry points; deduplication; added/modified/deleted status; two-commit history; historical manifest; working files preserved.
